@@ -1,0 +1,74 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-canvas: #f8fafc;
+  --color-ink: #0b1f3a;
+  --color-muted: #475569;
+  --color-line: #dbe3ee;
+  --color-royal: #1d4ed8;
+  --color-royal-hover: #1e40af;
+  --color-royal-deep: #0b2545;
+  --color-royal-night: #07182f;
+  --color-royal-sky: #60a5fa;
+  --color-royal-ice: #bfdbfe;
+  --color-royal-tint: #eff6ff;
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  body {
+    @apply bg-white text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-bold tracking-tight text-balance;
+  }
+  button:not(:disabled),
+  select,
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-royal-sky);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+}
+
+@utility band {
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+dialog::backdrop {
+  background: rgb(7 24 47 / 0.7);
+}
